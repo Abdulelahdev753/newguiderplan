@@ -30,7 +30,7 @@ const products: Product[] = [
     id: "bali",
     image: "/images/products/bali.webp",
     focus: "50% 60%",
-    price: "89.99",
+    price: "69.99",
     oldPrice: "118.99",
     isNew: true,
   },

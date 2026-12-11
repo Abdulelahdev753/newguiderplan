@@ -25,8 +25,8 @@ export const catalog: Record<ProductId, CatalogEntry> = {
     linkName: "Guiderplan London Guide",
   },
   bali: {
-    streamProductId: "ed09fff0-a83c-466e-aeec-111e79a34d27",
-    amountHalalas: 8999,
+    streamProductId: "c3a85824-522b-4f59-98b1-10951d44a691",
+    amountHalalas: 6999,
     bucket: "indonesia",
     objectPath: "bali.pdf",
     downloadName: "Guiderplan-Bali.pdf",
