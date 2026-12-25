@@ -1,4 +1,4 @@
-import type { CheckoutLocale, DownloadStatus, ProductId } from "@guiderplan/shared";
+import type { AdDetails, CheckoutLocale, DownloadStatus, ProductId } from "@guiderplan/shared";
 import { catalog, isProductId } from "../config/catalog.ts";
 import { env } from "../config/env.ts";
 import { HttpError } from "../lib/http-error.ts";
@@ -12,6 +12,7 @@ import {
 } from "../lib/stream.ts";
 import { supabase } from "../lib/supabase.ts";
 import { createDownloadToken, hashDownloadToken } from "../lib/tokens.ts";
+import { reportPurchase, saveAdDetails } from "./ads.service.ts";
 
 const MAX_DOWNLOADS = 3;
 const PAYMENT_LINK_LIFETIME_MS = 24 * 60 * 60 * 1000;
@@ -48,6 +49,7 @@ type CheckoutInput = {
   name: string;
   phone: string;
   lang: CheckoutLocale;
+  ad?: AdDetails | undefined;
 };
 
 /** Saves the buyer's details, then creates the StreamPay page they pay on. */
@@ -68,6 +70,8 @@ export async function createCheckout(input: CheckoutInput): Promise<string> {
     .select("id")
     .single();
   if (error) throw new Error(`Could not save the order: ${error.message}`);
+
+  await saveAdDetails(order.id, input.ad);
 
   const downloadPage = `${env.publicSiteUrl}/${input.lang}/download`;
   const link = await createPaymentLink({
@@ -192,6 +196,9 @@ export async function confirmPayment(event: PaymentEvent): Promise<void> {
     .eq("id", order.id)
     .is("stream_payment_id", null);
   if (error) throw new Error(`Could not save the buyer's StreamPay details: ${error.message}`);
+
+  // A second chance when the download page confirmed the order but TikTok did not answer then.
+  void reportPurchase(order.id);
 }
 
 /** Handles StreamPay's PAYMENT_REFUNDED: a refunded order can no longer be downloaded. */
@@ -245,6 +252,7 @@ async function confirmFromPaymentLink(order: OrderRow): Promise<boolean> {
 
   await markOrderPaid(order.id, null);
   lastLinkCheck.delete(order.id);
+  void reportPurchase(order.id);
   return true;
 }
 

@@ -70,4 +70,7 @@ export const env = {
   supabaseSecretKey: secret("SUPABASE_SECRET_KEY"),
   streamApiKey: secret("STREAM_API_KEY"),
   streamWebhookSecret: secret("STREAM_WEBHOOK_SECRET"),
+  // Optional: without it the site sells as usual and simply reports no purchases to TikTok.
+  tiktokAccessToken: process.env.TIKTOK_ACCESS_TOKEN?.trim() ?? "",
+  tiktokTestEventCode: process.env.TIKTOK_TEST_EVENT_CODE?.trim() ?? "",
 };

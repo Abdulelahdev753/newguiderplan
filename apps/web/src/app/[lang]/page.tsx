@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { About } from "@/components/about";
+import { AdMemory } from "@/components/ad-memory";
 import { Faqs } from "@/components/faqs";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
@@ -25,6 +26,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <PartnerBanner dict={dict} />
       <Faqs dict={dict} />
       <About dict={dict} />
+      <AdMemory />
       <TikTokPixel />
     </main>
   );

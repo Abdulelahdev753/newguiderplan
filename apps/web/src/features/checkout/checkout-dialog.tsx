@@ -5,6 +5,7 @@ import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/
 import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { currentAd } from "@/lib/ad-details";
 import { ApiError, apiFetch } from "@/lib/api-client";
 import { trackGuide } from "@/lib/tiktok";
 import { PhoneField } from "./phone-field";
@@ -79,6 +80,7 @@ export function CheckoutDialog({ lang, productId, productName, priceSar, copy, o
         name: cleanName,
         phone: parsedPhone.number,
         lang,
+        ad: currentAd(),
         website,
       };
       const { url } = await apiFetch<CheckoutResponse>("/checkout", {
