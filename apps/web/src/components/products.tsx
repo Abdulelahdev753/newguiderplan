@@ -155,6 +155,7 @@ export function Products({ lang, dict }: Props) {
                     lang={lang}
                     productId={id}
                     productName={item.name}
+                    priceSar={Number(price)}
                     label={copy.buy}
                     copy={dict.checkout}
                   />
@@ -167,12 +168,14 @@ export function Products({ lang, dict }: Props) {
                     image={image}
                     imageAlt={item.imageAlt}
                     price={copy.price.replace("{amount}", price)}
+                    priceSar={Number(price)}
                     copy={dict.details}
                     action={
                       <BuyButton
                         lang={lang}
                         productId={id}
                         productName={item.name}
+                        priceSar={Number(price)}
                         label={copy.buy}
                         copy={dict.checkout}
                       />

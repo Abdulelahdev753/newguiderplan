@@ -10,6 +10,9 @@ import { serveWeb } from "./middleware/serve-web.ts";
 import { apiRouter } from "./routes/index.ts";
 import { webhooksRouter } from "./routes/webhooks.routes.ts";
 
+// Where the TikTok pixel loads from and reports to.
+const TIKTOK = "https://analytics.tiktok.com";
+
 export function createApp(): Express {
   const app = express();
 
@@ -24,11 +27,11 @@ export function createApp(): Express {
         directives: {
           defaultSrc: ["'self'"],
           // The Next.js export starts itself from inline scripts.
-          scriptSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", TIKTOK],
           styleSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", "data:"],
+          imgSrc: ["'self'", "data:", TIKTOK],
           fontSrc: ["'self'", "data:"],
-          connectSrc: ["'self'"],
+          connectSrc: ["'self'", TIKTOK],
           objectSrc: ["'none'"],
           baseUri: ["'self'"],
           formAction: ["'self'"],

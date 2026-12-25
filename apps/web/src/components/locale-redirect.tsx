@@ -17,7 +17,9 @@ function preferredLocale() {
 /** A static export has no server to redirect from, so the choice happens in the browser. */
 export function LocaleRedirect() {
   useEffect(() => {
-    window.location.replace(`/${preferredLocale()}${window.location.hash}`);
+    // The query carries the click id TikTok adds to an ad's link; without it the sale has no ad.
+    const { search, hash } = window.location;
+    window.location.replace(`/${preferredLocale()}${search}${hash}`);
   }, []);
 
   return null;

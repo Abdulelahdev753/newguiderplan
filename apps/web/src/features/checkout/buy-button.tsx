@@ -9,6 +9,7 @@ type Props = {
   lang: Locale;
   productId: ProductId;
   productName: string;
+  priceSar: number;
   label: string;
   copy: Dictionary["checkout"];
 };
@@ -21,7 +22,7 @@ const CheckoutDialog = lazy(() =>
 );
 
 /** The "Buy the guide" button on a product card. It opens the order form. */
-export function BuyButton({ lang, productId, productName, label, copy }: Props) {
+export function BuyButton({ lang, productId, productName, priceSar, label, copy }: Props) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -60,6 +61,7 @@ export function BuyButton({ lang, productId, productName, label, copy }: Props) 
             lang={lang}
             productId={productId}
             productName={productName}
+            priceSar={priceSar}
             copy={copy}
             onClose={() => setOpen(false)}
           />

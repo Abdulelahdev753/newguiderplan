@@ -3,6 +3,7 @@
 import type { ProductId } from "@guiderplan/shared";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { trackGuide } from "@/lib/tiktok";
 
 type Props = {
   productId: ProductId;
@@ -14,6 +15,7 @@ type Props = {
   imageAlt: string;
   /** The price as shown on the card, e.g. "SAR 39.99". */
   price: string;
+  priceSar: number;
   copy: Dictionary["details"];
   /** The buy button, shown at the foot of the panel. */
   action: ReactNode;
@@ -27,7 +29,14 @@ export function DetailsButton(props: Props) {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          trackGuide("ViewContent", {
+            id: props.productId,
+            name: props.name,
+            priceSar: props.priceSar,
+          });
+        }}
         className="mt-2.5 flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-neutral-200/80 text-base/[22px] font-semibold text-ink shadow-cta-light outline outline-black/16 transition-colors ease-out hover:bg-neutral-200 focus-visible:ring-4 focus-visible:ring-brand/50 ltr:tracking-[0.2px]"
       >
         {props.label}

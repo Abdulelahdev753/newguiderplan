@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ApiError, apiFetch } from "@/lib/api-client";
+import { trackGuide } from "@/lib/tiktok";
 import { PhoneField } from "./phone-field";
 
 // The same rule the API applies: letters of any script, spaces, and the punctuation names use.
@@ -19,16 +20,19 @@ type Props = {
   lang: Locale;
   productId: ProductId;
   productName: string;
+  priceSar: number;
   copy: Dictionary["checkout"];
   onClose: () => void;
 };
 
 type Errors = { name?: string; phone?: string; form?: string };
 
-export function CheckoutDialog({ lang, productId, productName, copy, onClose }: Props) {
+export function CheckoutDialog({ lang, productId, productName, priceSar, copy, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   // When Escape last closed the country list; that same key press must not close the dialog.
   const pickerEscapeAtRef = useRef(0);
+  // A retry after an error is still the same checkout.
+  const checkoutTrackedRef = useRef(false);
   const titleId = useId();
   const nameErrorId = useId();
   const phoneId = useId();
@@ -61,6 +65,12 @@ export function CheckoutDialog({ lang, productId, productName, copy, onClose }: 
     if (!parsedPhone?.isValid()) nextErrors.phone = copy.errors.phone;
     setErrors(nextErrors);
     if (nextErrors.name || nextErrors.phone || !parsedPhone) return;
+
+    // Sent before the request, so it is on its way by the time the browser leaves for StreamPay.
+    if (!checkoutTrackedRef.current) {
+      checkoutTrackedRef.current = true;
+      trackGuide("InitiateCheckout", { id: productId, name: productName, priceSar });
+    }
 
     setSubmitting(true);
     try {

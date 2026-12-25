@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/how-it-works";
 import { PartnerBanner } from "@/components/partner-banner";
 import { Products } from "@/components/products";
 import { Reviews } from "@/components/reviews";
+import { TikTokPixel } from "@/components/tiktok-pixel";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -24,6 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <PartnerBanner dict={dict} />
       <Faqs dict={dict} />
       <About dict={dict} />
+      <TikTokPixel />
     </main>
   );
 }
