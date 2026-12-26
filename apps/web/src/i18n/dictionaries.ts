@@ -32,6 +32,9 @@ const en = {
     buy: "Buy the guide",
     moreInfo: "Read more",
     newVersion: "New version",
+    // Shown on guides that come with a Google Maps list; the short one is for phone cards.
+    mapList: "With a Google Maps list of the best places",
+    mapListShort: "Google Maps",
     items: {
       london: {
         name: "London",
@@ -174,6 +177,7 @@ const en = {
         intro:
           "From choosing where to stay to shopping, food and the main sights, with an itinerary that helps you plan your days.",
         sections: [
+          "Google Maps list of the best places",
           "Where to stay in London",
           "Nature and parks",
           "Shopping and outlets",
@@ -411,6 +415,8 @@ const ar: Dictionary = {
     buy: "اشترِ الدليل",
     moreInfo: "اقرأ المزيد",
     newVersion: "إصدار جديد",
+    mapList: "مع قائمة Google Maps لأفضل الأماكن",
+    mapListShort: "خرائط Google",
     items: {
       london: {
         name: "لندن",
@@ -546,6 +552,7 @@ const ar: Dictionary = {
         headline: "كل ما تحتاجه لرحلتك إلى لندن في مكان واحد",
         intro: "من اختيار السكن إلى التسوق والمطاعم وأهم المعالم، مع جدول يساعدك ترتب أيامك.",
         sections: [
+          "قائمة Google Maps لأفضل الأماكن",
           "السكن في لندن",
           "الطبيعة والحدائق",
           "التسوق والأوتلت",

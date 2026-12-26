@@ -16,6 +16,8 @@ type Product = {
   oldPrice?: string;
   /** Marks a guide that has just been rewritten with a ribbon across the card's corner. */
   isNew?: boolean;
+  /** The guide comes with a Google Maps list of its places, which the card points out. */
+  hasMapList?: boolean;
 };
 
 const products: Product[] = [
@@ -25,6 +27,7 @@ const products: Product[] = [
     focus: "30% 40%",
     price: "59.99",
     isNew: true,
+    hasMapList: true,
   },
   {
     id: "bali",
@@ -84,6 +87,22 @@ const phoneButtons = [
   "max-sm:[&>button:last-of-type]:before:top-0 max-sm:[&>button:last-of-type]:before:-bottom-1.5",
 ].join(" ");
 
+function MapPin({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className={`shrink-0 text-brand ${className}`}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        d="M10 1.5a6.5 6.5 0 0 0-6.5 6.5c0 4.6 5 9.4 6 10.3.3.3.7.3 1 0 1-.9 6-5.7 6-10.3A6.5 6.5 0 0 0 10 1.5Zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
+      />
+    </svg>
+  );
+}
+
 type Props = {
   lang: Locale;
   dict: Dictionary;
@@ -106,7 +125,7 @@ export function Products({ lang, dict }: Props) {
       {/* Three to a row on a phone, so the whole range fits in one screen. The row reaches
           a little into the page margin to give each picture more room. */}
       <ul className="mx-auto grid max-w-5xl grid-cols-3 gap-2 max-sm:-mx-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-        {products.map(({ id, image, focus, price, oldPrice, isNew }) => {
+        {products.map(({ id, image, focus, price, oldPrice, isNew, hasMapList }) => {
           const item = copy.items[id];
 
           return (
@@ -131,6 +150,12 @@ export function Products({ lang, dict }: Props) {
                 <p className="mt-3 max-w-[34ch] text-sm/[1.55] text-pretty text-ink-muted max-sm:hidden">
                   {item.description}
                 </p>
+                {hasMapList ? (
+                  <p className="mt-3 flex items-center gap-1.5 text-sm/5 font-semibold text-ink max-sm:hidden">
+                    <MapPin className="size-4.5" />
+                    {copy.mapList}
+                  </p>
+                ) : null}
 
                 <div
                   className={`mt-1 flex flex-col border-black/10 text-ink-muted sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:border-t sm:pt-3 ${smallCaps}`}
@@ -146,6 +171,13 @@ export function Products({ lang, dict }: Props) {
                       <s className="text-[10px]/none font-semibold sm:text-xs/none">
                         {copy.price.replace("{amount}", oldPrice)}
                       </s>
+                    ) : null}
+                    {/* On a phone it takes the old price's line, so the card keeps its height. */}
+                    {hasMapList && !oldPrice ? (
+                      <span className="flex items-center gap-0.5 text-[10px]/none font-semibold sm:hidden ltr:tracking-normal ltr:normal-case">
+                        <MapPin className="size-2.5" />
+                        {copy.mapListShort}
+                      </span>
                     ) : null}
                   </span>
                 </div>
